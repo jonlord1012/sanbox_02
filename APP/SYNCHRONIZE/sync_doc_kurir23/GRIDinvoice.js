@@ -1,0 +1,23 @@
+Ext.define("TDK.SYNCHRONIZE.sync_doc_kurir23.GRIDinvoice", {
+  extend: "Ext.grid.Panel",
+  xtype: "GRIDinvoice",
+  pid: "GRIDinvoice",
+  emptyText: "No Matching Records",
+  autoScroll: true,
+  flex: 1,
+  plugins: ["filterfield"],
+  selType: "checkboxmodel",
+  simpleSelect: true,
+  columns: [
+    { sortable: true, width: 70, filter: { xtype: "textfield" }, header: "VENDOR", dataIndex: "VENDOR" },
+    { sortable: true, width: 70, filter: { xtype: "textfield" }, header: "KODE", dataIndex: "KODE_INTERNAL" },
+    { sortable: true, width: 100, filter: { xtype: "textfield" }, header: "INVOICE", dataIndex: "INVOICE_NO" },
+    { sortable: true, width: 120, filter: { xtype: "textfield" }, header: "TANGGAL", dataIndex: "INVOICE_DATE" },
+    { sortable: true, width: 100, filter: { xtype: "textfield" }, header: "VALUTA", dataIndex: "VALUTA" },
+    { sortable: true, width: 120, filter: { xtype: "textfield" }, header: "CARA BAYAR", dataIndex: "CARA_BAYAR" },
+    { sortable: true, width: 100, filter: { xtype: "textfield" }, header: "BELUM MAPPING", dataIndex: "BELUM_MAPPING" },
+    { sortable: true, width: 100, filter: { xtype: "textfield" }, header: "TOTAL ITEM", dataIndex: "TOTAL_ITEM" },
+    { sortable: true, flex: 1, filter: { xtype: "textfield" }, header: "NAMA VENDOR", dataIndex: "NAMA" },
+  ],
+  bbar: {},
+});

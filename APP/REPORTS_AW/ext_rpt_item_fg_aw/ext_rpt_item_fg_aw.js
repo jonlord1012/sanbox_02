@@ -1,0 +1,101 @@
+Ext.define("TDK.REPORTS_AW.ext_rpt_item_fg_aw.ext_rpt_item_fg_aw", {
+  extend: "Ext.form.Panel",
+  alias: "widget.ext_rpt_item_fg_aw",
+  reference: "ext_rpt_item_fg_aw",
+  config: {},
+  requires: ["TDK.REPORTS_AW.ext_rpt_item_fg_aw.Cext_rpt_item_fg_aw", "TDK.REPORTS_AW.ext_rpt_item_fg_aw.GRIDext_rpt_item_fg_aw"],
+  constructor: function (config) {
+    return this.callParent(arguments);
+  },
+  //untuk include controller
+  controller: "Cext_rpt_item_fg_aw",
+  initComponent: function () {
+    Ext.apply(this, {
+      xtype: "panel",
+      pid: "panelext_rpt_item_fg_aw",
+      layout: "card",
+      frame: false,
+      border: false,
+      items: [{ xtype: "GRIDext_rpt_item_fg_aw" }],
+      dockedItems: [
+        {
+          xtype: "toolbar",
+          dock: "top",
+          items: [
+            "-",
+            {
+              xtype: "combobox",
+              name: "CBO_SOURCE",
+              fieldLabel: "FACTORY",
+              labelWidth: 60,
+              width: 150,
+              displayField: "COMBO",
+              valueField: "ID_COMPANY",
+              fieldCls: "fieldinput",
+              allowBlank: false,
+              queryMode: "local",
+              forceSelection: true,
+              typeAhead: true,
+              minChars: 0,
+              anyMatch: true,
+              value: "AW",
+              store: new Ext.data.Store({
+                data: [
+                  { ID_COMPANY: "0", COMBO: "All Data" },
+                  { ID_COMPANY: "AW", COMBO: "AW" },
+                  { ID_COMPANY: "WH", COMBO: "WH" },
+                ],
+                fields: ["ID_COMPANY", "COMBO"],
+              }),
+            },
+            "-",
+            {
+              xtype: "container",
+              layout: "hbox",
+              items: [
+                {
+                  xtype: "container",
+                  layout: "hbox",
+                  items: [
+                    { xtype: "datefield", labelWidth: 60, width: 180, fieldLabel: "PERIODE", name: "tfromdate", fieldCls: "fieldinput", readOnly: false, format: "Y-m-d", value: new Date() },
+                    { xtype: "datefield", width: 120, name: "ttodate", fieldCls: "fieldinput", readOnly: false, format: "Y-m-d", value: new Date() },
+                  ],
+                },
+                {
+                  xtype: "button",
+                  pid: "btsearch",
+                  icon: vconfig.getstyle + "icon/search.ico",
+                  tooltip: "search",
+                  handler: "btsearch_click"
+                },
+              ],
+            },
+            "->",
+            {
+              xtype: "button",
+              text: "Export to",
+              menu: {
+                defaults: {
+                  handler: "exportTo",
+                },
+                items: [
+                  {
+                    text: "Excel xlsx",
+                    icon: vconfig.getstyle + "icon/exceldownload.png",
+                    cfg: {
+                      type: "excel07",
+                      ext: "xlsx",
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+          // other options....
+        },
+      ],
+    });
+
+    this.callParent(arguments);
+  },
+});

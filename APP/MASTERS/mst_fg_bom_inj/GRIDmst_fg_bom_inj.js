@@ -1,0 +1,57 @@
+Ext.define("TDK.MASTERS.mst_fg_bom_inj.GRIDmst_fg_bom_inj", {
+  extend: "Ext.form.Panel",
+  alias: "widget.GRIDmst_fg_bom_inj",
+  reference: "GRIDmst_fg_bom_inj",
+  frame: false,
+  border: false,
+  autoScroll: true,
+  layout: { type: "vbox", pack: "start", align: "stretch" },
+  requires: [],
+  items: [
+    {
+      xtype: "grid",
+      pid: "GRIDmst_fg_bom_inj",
+      emptyText: "No Matching Records",
+      autoScroll: true,
+      flex: 1,
+      plugins: ["filterfield", "gridexporter"],
+      store: "",
+      columns: [
+        { xtype: "rownumberer", width: 50 },
+        {
+          xtype: "actioncolumn",
+          width: 35,
+          align: "center",
+          menuDisabled: true,
+          sortable: false,
+          items: [
+            {
+              icon: vconfig.getstyle + "icon/grid.png",
+              handler: "btdetail_rows_click",
+              tooltip: "Detail Bill Of Material",
+            },
+          ],
+        },
+        { header: "ID", dataIndex: "ID", sortable: true, width: 80, filter: { xtype: "textfield" }, hidden: true, },
+        { header: "ARTICLE CODE", dataIndex: "ARTICLE_CODE", sortable: true, width: 150, filter: { xtype: "textfield" } },
+        { header: "FG NAME", dataIndex: "FG_NAME", sortable: true, width: 200, filter: { xtype: "textfield" } },
+        { header: "KINDSIZE", dataIndex: "KINDSIZE", sortable: true, width: 150, filter: { xtype: "textfield" } },
+        { header: "KIND", dataIndex: "KIND", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "ACTIVE", dataIndex: "IS_ACTIVE", sortable: true, width: 80, filter: { xtype: "textfield" } },
+        { header: "CREATE USER", dataIndex: "CREATE_USER", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "CREATE DATE", dataIndex: "CREATE_DATE", sortable: true, width: 100, filter: { xtype: "textfield" }, renderer: "formatDate" },
+        { header: "UPDATE USER", dataIndex: "UPDATE_USER", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "UPDATE DATE", dataIndex: "UPDATE_DATE", sortable: true, width: 100, filter: { xtype: "textfield" }, renderer: "formatDate" },
+      ],
+      bbar: {
+        xtype: "pagingtoolbar",
+        displayInfo: true,
+        displayMsg: "Displaying topics {0} - {1} of {2}",
+        emptyMsg: "No topics to display",
+      },
+    },
+  ],
+  listeners: {
+    afterrender: "GRIDmst_fg_bom_inj_load",
+  },
+});

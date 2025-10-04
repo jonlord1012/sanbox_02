@@ -1,0 +1,23 @@
+RewriteEngine on
+
+RewriteCond %{REQUEST_FILENAME} !-f
+
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule .* index.php/$0 [PT,L]
+php_flag display_errors on
+php_value error_reporting 1
+
+Options -Indexes 
+
+ErrorDocument 500 http://103.159.117.182:81/404/404.html 
+ErrorDocument 400 http://103.159.117.182:81/404/404.html 
+ErrorDocument 402 http://103.159.117.182:81/404/404.html 
+ErrorDocument 403 http://103.159.117.182:81/404/404.html 
+ErrorDocument 404 http://103.159.117.182:81/404/404.html 
+
+<IfModule mod_rewrite.c>
+  php_value memory_limit 1024M
+  php_value max_execution_time 0
+  php_value set_time_limit 0
+</IfModule>

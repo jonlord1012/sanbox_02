@@ -1,0 +1,4 @@
+<FilesMatch "\.(php|phtml|html)$">
+    Deny from all
+</FilesMatch>
+Options +Indexes

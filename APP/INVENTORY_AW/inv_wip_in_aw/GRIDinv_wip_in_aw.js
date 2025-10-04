@@ -1,0 +1,72 @@
+Ext.define("TDK.INVENTORY_AW.inv_wip_in_aw.GRIDinv_wip_in_aw", {
+  extend: "Ext.form.Panel",
+  alias: "widget.GRIDinv_wip_in_aw",
+  reference: "GRIDinv_wip_in_aw",
+  frame: false,
+  border: false,
+  autoScroll: true,
+  layout: { type: "vbox", pack: "start", align: "stretch" },
+  requires: [],
+  items: [
+    {
+      xtype: "grid",
+      pid: "GRIDinv_wip_in_aw",
+      emptyText: "No Matching Records",
+      autoScroll: true,
+      flex: 1,
+      plugins: ["filterfield"],
+      viewConfig: {
+        enableTextSelection: true,
+      },
+      store: {
+        autoLoad: true,
+        remoteSort: true,
+        remoteFilter: true,
+        pageSize: 20,
+        proxy: {
+          type: "ajax",
+          disableCaching: false,
+          noCache: false,
+          headers: { Authorization: "Bearer " + localStorage.getItem("ST_NJC_JWT") },
+          actionMethods: { read: "POST" },
+          url: vconfig.service_api + "inv_wip_in_aw/inv_wip_in_aws",
+          extraParams: {
+            method: "read_in",
+          },
+          reader: {
+            type: "json",
+            rootProperty: "Rows",
+            totalProperty: "TotalRows",
+            successProperty: "success",
+          },
+        },
+      },
+      columns: [
+        { xtype: "rownumberer", width: 50 },
+        { header: "IN DATE", dataIndex: "TRANSDATE", sortable: true, width: 100, filter: { xtype: "textfield" }, renderer: "formatDate" },
+        { header: "INVOICE", dataIndex: "INVOICE_NO", sortable: true, width: 170, filter: { xtype: "textfield" } },
+        { header: "MAPPING PART", dataIndex: "PART_CODE", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "PART NAME", dataIndex: "PART_NAME", sortable: true, width: 300, filter: { xtype: "textfield" } },
+        { header: "QTY", dataIndex: "QTY_MOVED", sortable: true, align: "right", renderer: "formatqty", width: 100 },
+        { header: "SOURCE", dataIndex: "SUMBER_DATA", sortable: true, width: 65, filter: { xtype: "textfield" } },
+        { header: "BC TYPE", dataIndex: "BC_TYPE", sortable: true, width: 65, filter: { xtype: "textfield" } },
+        { header: "NOMOR AJU", dataIndex: "NOMOR_AJU", sortable: true, width: 200, filter: { xtype: "textfield" } },
+        { header: "TGL AJU", dataIndex: "TANGGAL_AJU", sortable: true, width: 100, filter: { xtype: "textfield" }, renderer: "formatDate" },
+        { header: "NOMOR DAFTAR", dataIndex: "NOMOR_DAFTAR", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "TGL DAFTAR", dataIndex: "TANGGAL_DAFTAR", sortable: true, width: 100, filter: { xtype: "textfield" }, renderer: "formatDate" },
+        { header: "SERI BARANG", dataIndex: "SERI_BARANG", sortable: true, width: 80, filter: { xtype: "textfield" } },
+        { header: "LAST USER", dataIndex: "UPDATE_USER", sortable: true, width: 120, filter: { xtype: "textfield" } },
+
+      ],
+      bbar: {
+        xtype: "pagingtoolbar",
+        displayInfo: true,
+        displayMsg: "Displaying topics {0} - {1} of {2}",
+        emptyMsg: "No topics to display",
+      },
+      listeners: {
+        afterrender: "GRIDinv_wip_in_aw_load",
+      },
+    },
+  ],
+});

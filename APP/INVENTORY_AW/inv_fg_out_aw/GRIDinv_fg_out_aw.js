@@ -1,0 +1,81 @@
+Ext.define("TDK.INVENTORY_AW.inv_fg_out_aw.GRIDinv_fg_out_aw", {
+  extend: "Ext.form.Panel",
+  alias: "widget.GRIDinv_fg_out_aw",
+  reference: "GRIDinv_fg_out_aw",
+  frame: false,
+  border: false,
+  autoScroll: true,
+  layout: { type: "vbox", pack: "start", align: "stretch" },
+  requires: [],
+  items: [
+    {
+      xtype: "grid",
+      pid: "GRIDinv_fg_out_aw",
+      emptyText: "No Matching Records",
+      autoScroll: true,
+      flex: 1,
+      viewConfig: {
+        enableTextSelection: true,
+      },
+      plugins: ["filterfield"],
+      store: {
+        autoLoad: true,
+        remoteSort: true,
+        remoteFilter: true,
+        pageSize: 20,
+        proxy: {
+          type: "ajax",
+          disableCaching: false,
+          noCache: false,
+          headers: { Authorization: "Bearer " + localStorage.getItem("ST_NJC_JWT") },
+          actionMethods: { read: "POST" },
+          url: vconfig.service_api + "inv_fg_out_aw/inv_fg_out_aws",
+          extraParams: {
+            method: "read_out_fg",
+          },
+          reader: {
+            type: "json",
+            rootProperty: "Rows",
+            totalProperty: "TotalRows",
+            successProperty: "success",
+          },
+        },
+        listeners: {
+        },
+      },
+      columns: [
+        { xtype: "rownumberer", width: 50 },
+        {
+          xtype: "actioncolumn",
+          width: 35,
+          align: "center",
+          menuDisabled: true,
+          sortable: false,
+          items: [
+            {
+              icon: vconfig.getstyle + "icon/grid.png",
+              handler: "btdetail_rows_click",
+              tooltip: "Detail Dokumen",
+            },
+          ],
+        },
+        { header: "DELIVERY NO", dataIndex: "DELIVERY_NO", sortable: true, width: 200, filter: { xtype: "textfield" } },
+        { header: "DELIVERY DATE", dataIndex: "DELIVERY_DATE", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "CUSTOMER CODE", dataIndex: "CUSTOMER_CODE", sortable: true, width: 100, filter: { xtype: "textfield" } },
+        { header: "CUSTOMER NAME", dataIndex: "CUSTOMER_NAME", sortable: true, width: 250, filter: { xtype: "textfield" } },
+        { header: "TOTAL ITEM", dataIndex: "TOTAL_ITEM", sortable: true, width: 100, renderer: "formatAmount", align: "right",
+        },
+        { header: "NOMOR AJU", dataIndex: "NOMORAJU", sortable: true, width: 180, align: "right",
+        },
+        { header: "SURAT JALAN", dataIndex: "SURAT_JALAN", sortable: true, width: 180, align: "right",
+        },
+      ],
+      bbar: {
+        xtype: "pagingtoolbar",
+        displayInfo: true,
+        displayMsg: "Displaying topics {0} - {1} of {2}",
+        emptyMsg: "No topics to display",
+      },
+    },
+  ],
+});
